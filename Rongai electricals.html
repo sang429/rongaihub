@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rongai Electrical Service Platform </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .status-pending {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+        .status-in-progress {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+        .status-completed {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Login Page -->
+    <div id="login-page" class="page active min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <div>
+                <div class="mx-auto h-16 w-16 bg-blue-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-bolt text-white text-2xl"></i>
+                </div>
+                <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                    Electrical Service Platform
+                </h2>
+                <p class="mt-2 text-center text-sm text-gray-600">
+                    Connecting customers with verified electricians
+                </p>
+            </div>
+            <form class="mt-8 space-y-6" id="login-form">
+                <div class="rounded-md shadow-sm -space-y-px">
+                    <div>
+                        <label for="email" class="sr-only">Email address</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Email address">
+                    </div>
+                    <div>
+                        <label for="password" class="sr-only">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Password">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-900">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-blue-600 hover:text-blue-500">
+                            Forgot your password?
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Sign in
+                    </button>
+                </div>
+                
+                <div class="text-center">
+                    <span class="text-gray-600">Don't have an account?</span>
+                    <a href="#" id="show-register" class="font-medium text-blue-600 hover:text-blue-500 ml-1">
+                        Sign up
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="register-page" class="page min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <div>
+                <div class="mx-auto h-16 w-16 bg-blue-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-bolt text-white text-2xl"></i>
+                </div>
+                <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                    Create your account
+                </h2>
+                <p class="mt-2 text-center text-sm text-gray-600">
+                    Join as a customer or electrician
+                </p>
+            </div>
+            <form class="mt-8 space-y-6" id="register-form">
+                <div class="rounded-md shadow-sm space-y-4">
+                    <div>
+                        <label for="user-type" class="block text-sm font-medium text-gray-700 mb-1">Account Type</label>
+                        <select id="user-type" name="user-type" required class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm">
+                            <option value="">Select account type</option>
+                            <option value="customer">Customer</option>
+                            <option value="electrician">Electrician</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="full-name" class="sr-only">Full Name</label>
+                        <input id="full-name" name="full-name" type="text" required class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Full Name">
+                    </div>
+                    <div>
+                        <label for="reg-email" class="sr-only">Email address</label>
+                        <input id="reg-email" name="reg-email" type="email" autocomplete="email" required class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Email address">
+                    </div>
+                    <div>
+                        <label for="phone" class="sr-only">Phone Number</label>
+                        <input id="phone" name="phone" type="tel" required class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Phone Number">
+                    </div>
+                    <div>
+                        <label for="reg-password" class="sr-only">Password</label>
+                        <input id="reg-password" name="reg-password" type="password" autocomplete="new-password" required class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Password">
+                    </div>
+                    <div id="electrician-fields" class="hidden space-y-4">
+                        <div>
+                            <label for="license-number" class="block text-sm font-medium text-gray-700 mb-1">License Number</label>
+                            <input id="license-number" name="license-number" type="text" class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Electrician License Number">
+                        </div>
+                        <div>
+                            <label for="specialization" class="block text-sm font-medium text-gray-700 mb-1">Specialization</label>
+                            <select id="specialization" name="specialization" class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm">
+                                <option value="">Select specialization</option>
+                                <option value="residential">Residential</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="industrial">Industrial</option>
+                                <option value="all">All Types</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="experience" class="block text-sm font-medium text-gray-700 mb-1">Years of Experience</label>
+                            <input id="experience" name="experience" type="number" min="0" class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Years of experience">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input id="agree-terms" name="agree-terms" type="checkbox" required class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    <label for="agree-terms" class="ml-2 block text-sm text-gray-900">
+                        I agree to the <a href="#" class="text-blue-600 hover:text-blue-500">Terms and Conditions</a>
+                    </label>
+                </div>
+
+                <div>
+                    <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Create Account
+                    </button>
+                </div>
+                
+                <div class="text-center">
+                    <span class="text-gray-600">Already have an account?</span>
+                    <a href="#" id="show-login" class="font-medium text-blue-600 hover:text-blue-500 ml-1">
+                        Sign in
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer Dashboard -->
+    <div id="customer-dashboard" class="page">
+        <nav class="bg-white shadow">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <i class="fas fa-bolt text-blue-600 text-2xl mr-2"></i>
+                            <span class="font-bold text-xl">ElectricalPro</span>
+                        </div>
+                        <div class="hidden md:ml-6 md:flex md:space-x-8">
+                            <a href="#" class="border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="customer-home-tab">
+                                Dashboard
+                            </a>
+                            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="customer-requests-tab">
+                                My Requests
+                            </a>
+                            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="customer-electricians-tab">
+                                Electricians
+                            </a>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <button type="button" id="new-request-btn" class="relative inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                <i class="fas fa-plus mr-2"></i> New Request
+                            </button>
+                        </div>
+                        <div class="ml-4 flex items-center md:ml-6">
+                            <button class="bg-white p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                <i class="fas fa-bell"></i>
+                            </button>
+                            <div class="ml-3 relative">
+                                <div>
+                                    <button type="button" class="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" id="user-menu-button">
+                                        <span class="sr-only">Open user menu</span>
+                                        <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                            <span class="text-blue-800 font-medium" id="user-initials">CU</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                            <button id="customer-logout" class="ml-4 text-sm text-gray-500 hover:text-gray-700">
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+            <!-- Customer Home Content -->
+            <div id="customer-home-content" class="page-content active px-4 py-6">
+                <div class="mb-8">
+                    <h1 class="text-2xl font-bold text-gray-900">Welcome, <span id="customer-name">Customer</span></h1>
+                    <p class="text-gray-600">Find reliable electricians for your electrical needs</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-tools text-blue-500 text-xl"></i>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Active Requests</dt>
+                                        <dd class="text-lg font-medium text-gray-900" id="active-requests-count">2</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-file-invoice-dollar text-green-500 text-xl"></i>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Quotes Received</dt>
+                                        <dd class="text-lg font-medium text-gray-900" id="quotes-received-count">5</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-check-circle text-purple-500 text-xl"></i>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Completed Jobs</dt>
+                                        <dd class="text-lg font-medium text-gray-900" id="completed-jobs-count">3</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow rounded-lg mb-8">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Recent Service Requests</h3>
+                        <div class="space-y-4" id="recent-requests-list">
+                            <!-- Recent requests will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Requests Content -->
+            <div id="customer-requests-content" class="page-content px-4 py-6">
+                <div class="mb-6 flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-gray-900">My Service Requests</h2>
+                    <button id="new-service-request" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                        <i class="fas fa-plus mr-2"></i> New Request
+                    </button>
+                </div>
+                
+                <div class="bg-white shadow overflow-hidden sm:rounded-md">
+                    <ul class="divide-y divide-gray-200" id="service-requests-list">
+                        <!-- Service requests will be populated here -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Customer Electricians Content -->
+            <div id="customer-electricians-content" class="page-content px-4 py-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Verified Electricians</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="electricians-list">
+                    <!-- Electricians will be populated here -->
+                </div>
+            </div>
+
+            <!-- New Service Request Form -->
+            <div id="new-request-form" class="page-content hidden px-4 py-6">
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Submit a New Service Request</h3>
+                        <form id="service-request-form">
+                            <div class="grid grid-cols-1 gap-6">
+                                <div>
+                                    <label for="request-title" class="block text-sm font-medium text-gray-700">Title</label>
+                                    <input type="text" id="request-title" name="request-title" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Brief description of the issue">
+                                </div>
+                                
+                                <div>
+                                    <label for="service-type" class="block text-sm font-medium text-gray-700">Service Type</label>
+                                    <select id="service-type" name="service-type" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                        <option value="">Select service type</option>
+                                        <option value="installation">Installation</option>
+                                        <option value="repair">Repair</option>
+                                        <option value="maintenance">Maintenance</option>
+                                        <option value="inspection">Inspection</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="urgency" class="block text-sm font-medium text-gray-700">Urgency</label>
+                                    <select id="urgency" name="urgency" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                        <option value="low">Low - Can wait a few days</option>
+                                        <option value="medium">Medium - Within 24-48 hours</option>
+                                        <option value="high">High - As soon as possible</option>
+                                        <option value="emergency">Emergency - Immediate attention needed</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="location" class="block text-sm font-medium text-gray-700">Location</label>
+                                    <input type="text" id="location" name="location" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Your address">
+                                </div>
+                                
+                                <div>
+                                    <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+                                    <textarea id="description" name="description" rows="4" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Detailed description of the electrical issue"></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700">Upload Photos (Optional)</label>
+                                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                                        <div class="space-y-1 text-center">
+                                            <i class="fas fa-cloud-upload-alt text-gray-400 text-3xl"></i>
+                                            <div class="flex text-sm text-gray-600">
+                                                <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                                    <span>Upload files</span>
+                                                    <input id="file-upload" name="file-upload" type="file" class="sr-only" multiple>
+                                                </label>
+                                                <p class="pl-1">or drag and drop</p>
+                                            </div>
+                                            <p class="text-xs text-gray-500">PNG, JPG, GIF up to 10MB</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 flex justify-end space-x-3">
+                                <button type="button" id="cancel-request" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                    Submit Request
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Electrician Dashboard -->
+    <div id="electrician-dashboard" class="page">
+        <nav class="bg-white shadow">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <i class="fas fa-bolt text-blue-600 text-2xl mr-2"></i>
+                            <span class="font-bold text-xl">ElectricalPro</span>
+                        </div>
+                        <div class="hidden md:ml-6 md:flex md:space-x-8">
+                            <a href="#" class="border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="electrician-home-tab">
+                                Dashboard
+                            </a>
+                            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="electrician-requests-tab">
+                                Available Requests
+                            </a>
+                            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="electrician-jobs-tab">
+                                My Jobs
+                            </a>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="ml-4 flex items-center md:ml-6">
+                            <button class="bg-white p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                <i class="fas fa-bell"></i>
+                            </button>
+                            <div class="ml-3 relative">
+                                <div>
+                                    <button type="button" class="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" id="electrician-user-menu-button">
+                                        <span class="sr-only">Open user menu</span>
+                                        <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                            <span class="text-blue-800 font-medium" id="electrician-user-initials">EL</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                            <button id="electrician-logout" class="ml-4 text-sm text-gray-500 hover:text-gray-700">
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+            <!-- Electrician Home Content -->
+            <div id="electrician-home-content" class="page-content active px-4 py-6">
+                <div class="mb-8">
+                    <h1 class="text-2xl font-bold text-gray-900">Welcome, <span id="electrician-name">Electrician</span></h1>
+                    <p class="text-gray-600">Manage your electrical service jobs and find new opportunities</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-list text-blue-500 text-xl"></i>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Available Requests</dt>
+                                        <dd class="text-lg font-medium text-gray-900" id="available-requests-count">8</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-tasks text-green-500 text-xl"></i>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Active Jobs</dt>
+                                        <dd class="text-lg font-medium text-gray-900" id="active-jobs-count">3</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-star text-yellow-500 text-xl"></i>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Your Rating</dt>
+                                        <dd class="text-lg font-medium text-gray-900" id="electrician-rating">4.8/5</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow rounded-lg mb-8">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Recent Job Activity</h3>
+                        <div class="space-y-4" id="recent-jobs-list">
+                            <!-- Recent jobs will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electrician Requests Content -->
+            <div id="electrician-requests-content" class="page-content px-4 py-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Available Service Requests</h2>
+                
+                <div class="bg-white shadow overflow-hidden sm:rounded-md">
+                    <ul class="divide-y divide-gray-200" id="available-requests-list">
+                        <!-- Available requests will be populated here -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Electrician Jobs Content -->
+            <div id="electrician-jobs-content" class="page-content px-4 py-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">My Jobs</h2>
+                
+                <div class="bg-white shadow overflow-hidden sm:rounded-md">
+                    <ul class="divide-y divide-gray-200" id="my-jobs-list">
+                        <!-- Electrician's jobs will be populated here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for demonstration
+        const sampleData = {
+            users: [
+                {
+                    id: 1,
+                    email: "customer@example.com",
+                    password: "password123",
+                    userType: "customer",
+                    fullName: "John Customer",
+                    phone: "+254712345678",
+                    registrationDate: "2023-10-15"
+                },
+                {
+                    id: 2,
+                    email: "electrician@example.com",
+                    password: "password123",
+                    userType: "electrician",
+                    fullName: "Mike Electrician",
+                    phone: "+254723456789",
+                    licenseNumber: "ELEC-12345",
+                    specialization: "residential",
+                    experienceYears: 5,
+                    hourlyRate: 1500,
+                    verificationStatus: "verified",
+                    averageRating: 4.8,
+                    totalCompletedJobs: 42,
+                    isAvailable: true,
+                    registrationDate: "2023-09-20"
+                }
+            ],
+            serviceRequests: [
+                {
+                    id: 1,
+                    customerId: 1,
+                    title: "Faulty Wiring in Kitchen",
+                    description: "The kitchen lights keep flickering and sometimes trip the circuit breaker. Need an expert to diagnose and fix the issue.",
+                    serviceType: "repair",
+                    urgency: "medium",
+                    status: "pending",
+                    location: "Westlands, Nairobi",
+                    createdAt: "2023-11-25T10:30:00",
+                    updatedAt: "2023-11-25T10:30:00"
+                },
+                {
+                    id: 2,
+                    customerId: 1,
+                    title: "Install New Outdoor Lighting",
+                    description: "Need to install security lights around the perimeter of my house. Already have the fixtures, just need installation.",
+                    serviceType: "installation",
+                    urgency: "low",
+                    status: "in_progress",
+                    location: "Karen, Nairobi",
+                    createdAt: "2023-11-20T14:15:00",
+                    updatedAt: "2023-11-27T09:45:00"
+                }
+            ],
+            quotes: [
+                {
+                    id: 1,
+                    requestId: 1,
+                    electricianId: 2,
+                    amount: 3500,
+                    description: "Will diagnose the wiring issue and fix any faults found. Includes labor and basic materials.",
+                    status: "pending",
+                    submittedAt: "2023-11-26T08:20:00"
+                }
+            ],
+            jobs: [
+                {
+                    id: 1,
+                    requestId: 2,
+                    electricianId: 2,
+                    status: "in_progress",
+                    startDate: "2023-11-28T09:00:00",
+                    completionDate: null,
+                    workNotes: "Started installation of perimeter lights. Completed front area, working on sides.",
+                    finalAmount: 7500
+                }
+            ],
+            electricians: [
+                {
+                    id: 2,
+                    fullName: "Mike Electrician",
+                    licenseNumber: "ELEC-12345",
+                    specialization: "residential",
+                    experienceYears: 5,
+                    hourlyRate: 1500,
+                    verificationStatus: "verified",
+                    averageRating: 4.8,
+                    totalCompletedJobs: 42,
+                    isAvailable: true
+                },
+                {
+                    id: 3,
+                    fullName: "Sarah Technician",
+                    licenseNumber: "ELEC-67890",
+                    specialization: "commercial",
+                    experienceYears: 8,
+                    hourlyRate: 2000,
+                    verificationStatus: "verified",
+                    averageRating: 4.9,
+                    totalCompletedJobs: 67,
+                    isAvailable: true
+                },
+                {
+                    id: 4,
+                    fullName: "David Sparks",
+                    licenseNumber: "ELEC-54321",
+                    specialization: "industrial",
+                    experienceYears: 12,
+                    hourlyRate: 2500,
+                    verificationStatus: "verified",
+                    averageRating: 4.7,
+                    totalCompletedJobs: 89,
+                    isAvailable: false
+                }
+            ]
+        };
+
+        // Current user state
+        let currentUser = null;
+
+        // DOM Elements
+        const loginPage = document.getElementById('login-page');
+        const registerPage = document.getElementById('register-page');
+        const customerDashboard = document.getElementById('customer-dashboard');
+        const electricianDashboard = document.getElementById('electrician-dashboard');
+        const userTypeSelect = document.getElementById('user-type');
+        const electricianFields = document.getElementById('electrician-fields');
+        const showRegisterLink = document.getElementById('show-register');
+        const showLoginLink = document.getElementById('show-login');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const customerLogout = document.getElementById('customer-logout');
+        const electricianLogout = document.getElementById('electrician-logout');
+        const newRequestBtn = document.getElementById('new-request-btn');
+        const newServiceRequest = document.getElementById('new-service-request');
+        const cancelRequest = document.getElementById('cancel-request');
+        const serviceRequestForm = document.getElementById('service-request-form');
+        const newRequestForm = document.getElementById('new-request-form');
+
+        // Navigation tabs
+        const customerHomeTab = document.getElementById('customer-home-tab');
+        const customerRequestsTab = document.getElementById('customer-requests-tab');
+        const customerElectriciansTab = document.getElementById('customer-electricians-tab');
+        const electricianHomeTab = document.getElementById('electrician-home-tab');
+        const electricianRequestsTab = document.getElementById('electrician-requests-tab');
+        const electricianJobsTab = document.getElementById('electrician-jobs-tab');
+
+        // Page content sections
+        const customerHomeContent = document.getElementById('customer-home-content');
+        const customerRequestsContent = document.getElementById('customer-requests-content');
+        const customerElectriciansContent = document.getElementById('customer-electricians-content');
+        const electricianHomeContent = document.getElementById('electrician-home-content');
+        const electricianRequestsContent = document.getElementById('electrician-requests-content');
+        const electricianJobsContent = document.getElementById('electrician-jobs-content');
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+
+            // Registration/Login toggle
+            showRegisterLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginPage.classList.remove('active');
+                registerPage.classList.add('active');
+            });
+
+            showLoginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                registerPage.classList.remove('active');
+                loginPage.classList.add('active');
+            });
+
+            // Show electrician fields when user type is electrician
+            userTypeSelect.addEventListener('change', function() {
+                if (this.value === 'electrician') {
+                    electricianFields.classList.remove('hidden');
+                } else {
+                    electricianFields.classList.add('hidden');
+                }
+            });
+
+            // Login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // Simple authentication - in a real app, this would be a server call
+                const user = sampleData.users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showDashboard();
+                } else {
+                    alert('Invalid email or password. Try: customer@example.com / password123 or electrician@example.com / password123');
+                }
+            });
+
+            // Registration form submission
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userType = document.getElementById('user-type').value;
+                const fullName = document.getElementById('full-name').value;
+                const email = document.getElementById('reg-email').value;
+                const phone = document.getElementById('phone').value;
+                const password = document.getElementById('reg-password').value;
+                
+                // Check if email already exists
+                const existingUser = sampleData.users.find(u => u.email === email);
+                if (existingUser) {
+                    alert('An account with this email already exists.');
+                    return;
+                }
+                
+                // Create new user object
+                const newUser = {
+                    id: sampleData.users.length + 1,
+                    email,
+                    password,
+                    userType,
+                    fullName,
+                    phone,
+                    registrationDate: new Date().toISOString().split('T')[0]
+                };
+                
+                // Add electrician-specific fields if applicable
+                if (userType === 'electrician') {
+                    newUser.licenseNumber = document.getElementById('license-number').value;
+                    newUser.specialization = document.getElementById('specialization').value;
+                    newUser.experienceYears = parseInt(document.getElementById('experience').value);
+                    newUser.hourlyRate = 0; // Would be set by electrician later
+                    newUser.verificationStatus = 'pending';
+                    newUser.averageRating = 0;
+                    newUser.totalCompletedJobs = 0;
+                    newUser.isAvailable = true;
+                }
+                
+                // In a real app, this would be sent to the server
+                sampleData.users.push(newUser);
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                alert('Account created successfully!');
+                showDashboard();
+            });
+
+            // Logout functionality
+            customerLogout.addEventListener('click', function() {
+                logout();
+            });
+
+            electricianLogout.addEventListener('click', function() {
+                logout();
+            });
+
+            // New service request buttons
+            newRequestBtn.addEventListener('click', function() {
+                showNewRequestForm();
+            });
+
+            newServiceRequest.addEventListener('click', function() {
+                showNewRequestForm();
+            });
+
+            cancelRequest.addEventListener('click', function() {
+                hideNewRequestForm();
+            });
+
+            // Service request form submission
+            serviceRequestForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const title = document.getElementById('request-title').value;
+                const serviceType = document.getElementById('service-type').value;
+                const urgency = document.getElementById('urgency').value;
+                const location = document.getElementById('location').value;
+                const description = document.getElementById('description').value;
+                
+                // Create new service request
+                const newRequest = {
+                    id: sampleData.serviceRequests.length + 1,
+                    customerId: currentUser.id,
+                    title,
+                    description,
+                    serviceType,
+                    urgency,
+                    status: 'pending',
+                    location,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                
+                // In a real app, this would be sent to the server
+                sampleData.serviceRequests.push(newRequest);
+                
+                alert('Service request submitted successfully!');
+                serviceRequestForm.reset();
+                hideNewRequestForm();
+                loadCustomerDashboard();
+                showCustomerContent('customer-home-content');
+                activateTab(customerHomeTab, [customerRequestsTab, customerElectriciansTab]);
+            });
+
+            // Customer navigation
+            customerHomeTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                showCustomerContent('customer-home-content');
+                activateTab(this, [customerRequestsTab, customerElectriciansTab]);
+            });
+
+            customerRequestsTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                showCustomerContent('customer-requests-content');
+                activateTab(this, [customerHomeTab, customerElectriciansTab]);
+                loadCustomerRequests();
+            });
+
+            customerElectriciansTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                showCustomerContent('customer-electricians-content');
+                activateTab(this, [customerHomeTab, customerRequestsTab]);
+                loadElectriciansList();
+            });
+
+            // Electrician navigation
+            electricianHomeTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                showElectricianContent('electrician-home-content');
+                activateTab(this, [electricianRequestsTab, electricianJobsTab]);
+            });
+
+            electricianRequestsTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                showElectricianContent('electrician-requests-content');
+                activateTab(this, [electricianHomeTab, electricianJobsTab]);
+                loadAvailableRequests();
+            });
+
+            electricianJobsTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                showElectricianContent('electrician-jobs-content');
+                activateTab(this, [electricianHomeTab, electricianRequestsTab]);
+                loadElectricianJobs();
+            });
+        });
+
+        // Functions
+        function showDashboard() {
+            // Hide all pages
+            loginPage.classList.remove('active');
+            registerPage.classList.remove('active');
+            customerDashboard.classList.remove('active');
+            electricianDashboard.classList.remove('active');
+            
+            // Show appropriate dashboard
+            if (currentUser.userType === 'customer') {
+                customerDashboard.classList.add('active');
+                document.getElementById('customer-name').textContent = currentUser.fullName;
+                document.getElementById('user-initials').textContent = getInitials(currentUser.fullName);
+                loadCustomerDashboard();
+                showCustomerContent('customer-home-content');
+                activateTab(customerHomeTab, [customerRequestsTab, customerElectriciansTab]);
+            } else if (currentUser.userType === 'electrician') {
+                electricianDashboard.classList.add('active');
+                document.getElementById('electrician-name').textContent = currentUser.fullName;
+                document.getElementById('electrician-user-initials').textContent = getInitials(currentUser.fullName);
+                loadElectricianDashboard();
+                showElectricianContent('electrician-home-content');
+                activateTab(electricianHomeTab, [electricianRequestsTab, electricianJobsTab]);
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            
+            // Hide all pages and show login
+            customerDashboard.classList.remove('active');
+            electricianDashboard.classList.remove('active');
+            loginPage.classList.add('active');
+            
+            // Reset forms
+            loginForm.reset();
+            registerForm.reset();
+        }
+
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase();
+        }
+
+        function showCustomerContent(contentId) {
+            // Hide all customer content
+            const customerContents = document.querySelectorAll('#customer-dashboard .page-content');
+            customerContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show requested content
+            document.getElementById(contentId).classList.add('active');
+        }
+
+        function showElectricianContent(contentId) {
+            // Hide all electrician content
+            const electricianContents = document.querySelectorAll('#electrician-dashboard .page-content');
+            electricianContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show requested content
+            document.getElementById(contentId).classList.add('active');
+        }
+
+        function activateTab(activeTab, otherTabs) {
+            // Remove active class from all tabs
+            otherTabs.forEach(tab => {
+                tab.classList.remove('border-blue-500', 'text-gray-900');
+                tab.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Add active class to clicked tab
+            activeTab.classList.remove('border-transparent', 'text-gray-500');
+            activeTab.classList.add('border-blue-500', 'text-gray-900');
+        }
+
+        function showNewRequestForm() {
+            // Hide all customer content and show new request form
+            const customerContents = document.querySelectorAll('#customer-dashboard .page-content');
+            customerContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            newRequestForm.classList.remove('hidden');
+            newRequestForm.classList.add('active');
+        }
+
+        function hideNewRequestForm() {
+            newRequestForm.classList.add('hidden');
+            newRequestForm.classList.remove('active');
+            showCustomerContent('customer-home-content');
+            activateTab(customerHomeTab, [customerRequestsTab, customerElectriciansTab]);
+        }
+
+        function loadCustomerDashboard() {
+            // Calculate stats
+            const activeRequests = sampleData.serviceRequests.filter(
+                req => req.customerId === currentUser.id && req.status !== 'completed'
+            ).length;
+            
+            const quotesReceived = sampleData.quotes.filter(
+                quote => {
+                    const request = sampleData.serviceRequests.find(req => req.id === quote.requestId);
+                    return request && request.customerId === currentUser.id;
+                }
+            ).length;
+            
+            const completedJobs = sampleData.serviceRequests.filter(
+                req => req.customerId === currentUser.id && req.status === 'completed'
+            ).length;
+            
+            // Update stats
+            document.getElementById('active-requests-count').textContent = activeRequests;
+            document.getElementById('quotes-received-count').textContent = quotesReceived;
+            document.getElementById('completed-jobs-count').textContent = completedJobs;
+            
+            // Load recent requests
+            loadRecentRequests();
+        }
+
+        function loadRecentRequests() {
+            const recentRequestsList = document.getElementById('recent-requests-list');
+            recentRequestsList.innerHTML = '';
+            
+            // Get customer's recent requests (limit to 3)
+            const customerRequests = sampleData.serviceRequests
+                .filter(req => req.customerId === currentUser.id)
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 3);
+            
+            if (customerRequests.length === 0) {
+                recentRequestsList.innerHTML = '<p class="text-gray-500 text-center py-4">No service requests yet. <a href="#" id="new-request-from-empty" class="text-blue-600 hover:text-blue-500">Create your first request</a></p>';
+                document.getElementById('new-request-from-empty').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showNewRequestForm();
+                });
+                return;
+            }
+            
+            customerRequests.forEach(request => {
+                const requestElement = document.createElement('div');
+                requestElement.className = 'flex justify-between items-center p-4 bg-gray-50 rounded-lg';
+                
+                const statusClass = request.status === 'pending' ? 'status-pending' : 
+                                  request.status === 'in_progress' ? 'status-in-progress' : 'status-completed';
+                
+                requestElement.innerHTML = `
+                    <div>
+                        <h4 class="font-medium text-gray-900">${request.title}</h4>
+                        <p class="text-sm text-gray-500">${request.serviceType} • ${request.location}</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full ${statusClass}">
+                            ${request.status.replace('_', ' ')}
+                        </span>
+                        <span class="text-sm text-gray-500">${formatDate(request.createdAt)}</span>
+                    </div>
+                `;
+                
+                recentRequestsList.appendChild(requestElement);
+            });
+        }
+
+        function loadCustomerRequests() {
+            const serviceRequestsList = document.getElementById('service-requests-list');
+            serviceRequestsList.innerHTML = '';
+            
+            // Get customer's requests
+            const customerRequests = sampleData.serviceRequests
+                .filter(req => req.customerId === currentUser.id)
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            if (customerRequests.length === 0) {
+                serviceRequestsList.innerHTML = `
+                    <li class="text-center py-12">
+                        <i class="fas fa-tools text-gray-300 text-5xl mb-4"></i>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">No service requests yet</h3>
+                        <p class="text-gray-500 mb-4">Submit your first service request to get started</p>
+                        <button id="new-request-from-list" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                            <i class="fas fa-plus mr-2"></i> New Request
+                        </button>
+                    </li>
+                `;
+                document.getElementById('new-request-from-list').addEventListener('click', function() {
+                    showNewRequestForm();
+                });
+                return;
+            }
+            
+            customerRequests.forEach(request => {
+                const requestElement = document.createElement('li');
+                
+                const quotesForRequest = sampleData.quotes.filter(quote => quote.requestId === request.id);
+                const statusClass = request.status === 'pending' ? 'status-pending' : 
+                                  request.status === 'in_progress' ? 'status-in-progress' : 'status-completed';
+                
+                requestElement.innerHTML = `
+                    <div class="px-4 py-4 flex items-center sm:px-6">
+                        <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div class="truncate">
+                                <div class="flex text-sm">
+                                    <p class="font-medium text-blue-600 truncate">${request.title}</p>
+                                    <p class="ml-1 flex-shrink-0 font-normal text-gray-500">in ${request.location}</p>
+                                </div>
+                                <div class="mt-2 flex">
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <span class="mr-4 capitalize">${request.serviceType}</span>
+                                        <span class="mr-4 capitalize">${request.urgency} urgency</span>
+                                        <span>Created ${formatDate(request.createdAt)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex-shrink-0 sm:mt-0 sm:ml-5">
+                                <div class="flex space-x-2">
+                                    <span class="px-2 py-1 text-xs font-medium rounded-full ${statusClass}">
+                                        ${request.status.replace('_', ' ')}
+                                    </span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        ${quotesForRequest.length} quotes
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                serviceRequestsList.appendChild(requestElement);
+            });
+        }
+
+        function loadElectriciansList() {
+            const electriciansList = document.getElementById('electricians-list');
+            electriciansList.innerHTML = '';
+            
+            sampleData.electricians.forEach(electrician => {
+                const electricianElement = document.createElement('div');
+                electricianElement.className = 'bg-white overflow-hidden shadow rounded-lg card-hover';
+                
+                electricianElement.innerHTML = `
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <span class="text-blue-800 font-medium">${getInitials(electrician.fullName)}</span>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">${electrician.fullName}</h3>
+                                <p class="text-sm text-gray-500">${electrician.specialization} electrician</p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span>${electrician.averageRating}</span>
+                                <span class="mx-1">•</span>
+                                <span>${electrician.experienceYears} years experience</span>
+                            </div>
+                            <div class="mt-2 flex items-center text-sm text-gray-500">
+                                <i class="fas fa-briefcase mr-1"></i>
+                                <span>${electrician.totalCompletedJobs} jobs completed</span>
+                            </div>
+                            <div class="mt-2">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${electrician.verificationStatus === 'verified' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                                    <i class="fas fa-${electrician.verificationStatus === 'verified' ? 'check' : 'clock'} mr-1"></i>
+                                    ${electrician.verificationStatus}
+                                </span>
+                                <span class="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${electrician.isAvailable ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                    ${electrician.isAvailable ? 'Available' : 'Not Available'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                View Profile
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                electriciansList.appendChild(electricianElement);
+            });
+        }
+
+        function loadElectricianDashboard() {
+            // Calculate stats
+            const availableRequests = sampleData.serviceRequests.filter(
+                req => req.status === 'pending'
+            ).length;
+            
+            const activeJobs = sampleData.jobs.filter(
+                job => job.electricianId === currentUser.id && job.status === 'in_progress'
+            ).length;
+            
+            // Update stats
+            document.getElementById('available-requests-count').textContent = availableRequests;
+            document.getElementById('active-jobs-count').textContent = activeJobs;
+            document.getElementById('electrician-rating').textContent = `${currentUser.averageRating || 'N/A'}/5`;
+            
+            // Load recent jobs
+            loadRecentJobs();
+        }
+
+        function loadRecentJobs() {
+            const recentJobsList = document.getElementById('recent-jobs-list');
+            recentJobsList.innerHTML = '';
+            
+            // Get electrician's recent jobs (limit to 3)
+            const electricianJobs = sampleData.jobs
+                .filter(job => job.electricianId === currentUser.id)
+                .sort((a, b) => new Date(b.startDate) - new Date(a.startDate))
+                .slice(0, 3);
+            
+            if (electricianJobs.length === 0) {
+                recentJobsList.innerHTML = '<p class="text-gray-500 text-center py-4">No active jobs. Browse available requests to get started.</p>';
+                return;
+            }
+            
+            electricianJobs.forEach(job => {
+                const jobElement = document.createElement('div');
+                jobElement.className = 'flex justify-between items-center p-4 bg-gray-50 rounded-lg';
+                
+                const request = sampleData.serviceRequests.find(req => req.id === job.requestId);
+                
+                jobElement.innerHTML = `
+                    <div>
+                        <h4 class="font-medium text-gray-900">${request ? request.title : 'Unknown Job'}</h4>
+                        <p class="text-sm text-gray-500">${request ? request.location : 'Unknown location'}</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full status-in-progress">
+                            In Progress
+                        </span>
+                        <span class="text-sm text-gray-500">${formatDate(job.startDate)}</span>
+                    </div>
+                `;
+                
+                recentJobsList.appendChild(jobElement);
+            });
+        }
+
+        function loadAvailableRequests() {
+            const availableRequestsList = document.getElementById('available-requests-list');
+            availableRequestsList.innerHTML = '';
+            
+            // Get available requests (pending status)
+            const availableRequests = sampleData.serviceRequests.filter(req => req.status === 'pending');
+            
+            if (availableRequests.length === 0) {
+                availableRequestsList.innerHTML = `
+                    <li class="text-center py-12">
+                        <i class="fas fa-inbox text-gray-300 text-5xl mb-4"></i>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">No available requests</h3>
+                        <p class="text-gray-500">All service requests have been assigned. Check back later.</p>
+                    </li>
+                `;
+                return;
+            }
+            
+            availableRequests.forEach(request => {
+                const customer = sampleData.users.find(user => user.id === request.customerId);
+                const quotesForRequest = sampleData.quotes.filter(quote => quote.requestId === request.id);
+                
+                const requestElement = document.createElement('li');
+                requestElement.innerHTML = `
+                    <div class="px-4 py-4 flex items-center sm:px-6">
+                        <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div class="truncate">
+                                <div class="flex text-sm">
+                                    <p class="font-medium text-blue-600 truncate">${request.title}</p>
+                                    <p class="ml-1 flex-shrink-0 font-normal text-gray-500">in ${request.location}</p>
+                                </div>
+                                <div class="mt-2 flex">
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <span class="mr-4 capitalize">${request.serviceType}</span>
+                                        <span class="mr-4 capitalize">${request.urgency} urgency</span>
+                                        <span>Posted ${formatDate(request.createdAt)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex-shrink-0 sm:mt-0 sm:ml-5">
+                                <div class="flex flex-col items-end space-y-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        ${quotesForRequest.length} quotes submitted
+                                    </span>
+                                    <button class="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                        Submit Quote
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                availableRequestsList.appendChild(requestElement);
+            });
+        }
+
+        function loadElectricianJobs() {
+            const myJobsList = document.getElementById('my-jobs-list');
+            myJobsList.innerHTML = '';
+            
+            // Get electrician's jobs
+            const electricianJobs = sampleData.jobs.filter(job => job.electricianId === currentUser.id);
+            
+            if (electricianJobs.length === 0) {
+                myJobsList.innerHTML = `
+                    <li class="text-center py-12">
+                        <i class="fas fa-tasks text-gray-300 text-5xl mb-4"></i>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">No active jobs</h3>
+                        <p class="text-gray-500">Browse available requests to find your next job.</p>
+                    </li>
+                `;
+                return;
+            }
+            
+            electricianJobs.forEach(job => {
+                const request = sampleData.serviceRequests.find(req => req.id === job.requestId);
+                const customer = sampleData.users.find(user => user.id === request.customerId);
+                
+                const jobElement = document.createElement('li');
+                jobElement.innerHTML = `
+                    <div class="px-4 py-4 flex items-center sm:px-6">
+                        <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div class="truncate">
+                                <div class="flex text-sm">
+                                    <p class="font-medium text-blue-600 truncate">${request.title}</p>
+                                    <p class="ml-1 flex-shrink-0 font-normal text-gray-500">for ${customer.fullName}</p>
+                                </div>
+                                <div class="mt-2 flex">
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <span class="mr-4">${request.location}</span>
+                                        <span>Started ${formatDate(job.startDate)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex-shrink-0 sm:mt-0 sm:ml-5">
+                                <div class="flex space-x-2">
+                                    <span class="px-2 py-1 text-xs font-medium rounded-full status-in-progress">
+                                        In Progress
+                                    </span>
+                                    <button class="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                                        Mark Complete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                myJobsList.appendChild(jobElement);
+            });
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+    </script>
+</body>
+</html>
